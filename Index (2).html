@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAHCET Gate Pass Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+  <?!= include('Styles'); ?>
+</head>
+<body>
+
+<!-- Icon sprite (stand-ins for the Figma icon exports) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="6" height="7" rx="1.5" fill="currentColor"/><rect x="14" y="14" width="6" height="6" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h4M14 10h3M14 14h3"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="13" width="3" height="3"/><path d="M13 8h3M8 13h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="currentColor"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="currentColor"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="currentColor"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5" fill="currentColor"/><path d="M16 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3 20a7 7 0 0 1 11-5.7"/><path d="M15 18l2 2 4-4.5"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor" stroke="none"/><circle cx="9" cy="11" r="2" fill="#fff" stroke="none"/><path d="M6 16c.6-1.6 1.7-2.2 3-2.2s2.4.6 3 2.2M14 10h4M14 13.5h3" stroke="#fff"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 4L8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="currentColor" stroke="none"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2" stroke="#fff"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 10h19l-2 8a2 2 0 0 1-2 1.5H5A2 2 0 0 1 3 18z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="currentColor"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" fill="none"/></symbol>
+  <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" fill="none"/></symbol>
+  <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></symbol>
+  <symbol id="i-circle-check-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h10"/><path d="M9 8l4 4-4 4" transform="translate(0 0)" opacity="0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.4 7.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<!-- ============================================================
+     SCREEN 1: LOGIN  (Figma 1:93)
+     ============================================================ -->
+<main class="login-bg" id="viewLogin" hidden>
+  <div class="login-card">
+    <section class="login-brand">
+      <div>
+        <div class="login-brand-top">
+          <div class="logo logo-60"><img src="<?= logoUrl ?>" alt="CAHCET logo"><span hidden>CA</span></div>
+          <div class="login-brand-tag">
+            <span class="tag-gold">CAHCET PORTAL</span>
+            <span class="login-est">Est. 1998 &bull; Melvisharam</span>
+          </div>
+        </div>
+        <h1 class="login-college">C. Abdul Hakeem College of Engineering and Technology</h1>
+        <div class="gold-rule"></div>
+        <p class="login-desc">Digital Gate Pass Generator &amp; Campus Exit Verification System for students, faculty counsellors, and gate security.</p>
+      </div>
+      <ul class="login-feats">
+        <li><svg class="ico gold"><use href="#i-shield-check"/></svg><span>Role-based access &amp; QR pass verification</span></li>
+        <li><svg class="ico gold"><use href="#i-printer"/></svg><span>Instant printable pass upon approval</span></li>
+      </ul>
+    </section>
+
+    <section class="login-form-side">
+      <div>
+        <h2 class="login-title">Gate Pass Generator</h2>
+        <p class="login-sub">Sign in with your college credentials to continue</p>
+      </div>
+
+      <form id="loginForm" novalidate autocomplete="off">
+        <div class="field-block">
+          <div class="lbl-muted" id="typeLbl">Select Login Type</div>
+          <div class="seg" role="radiogroup" aria-labelledby="typeLbl">
+            <input type="radio" name="loginType" id="ltStudent" value="Student" checked>
+            <label for="ltStudent"><svg class="ico"><use href="#i-cap"/></svg><span>Student</span></label>
+            <input type="radio" name="loginType" id="ltStaff" value="Staff">
+            <label for="ltStaff"><svg class="ico"><use href="#i-id"/></svg><span>Staff / Admin</span></label>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="lbl" for="loginId" id="loginIdLbl">Roll Number or Register Number</label>
+          <div class="igroup">
+            <span class="iaddon"><svg class="ico"><use href="#i-user"/></svg></span>
+            <input class="input" id="loginId" type="text" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. 23CSE001">
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="lbl" for="loginPw">Password</label>
+          <div class="igroup">
+            <span class="iaddon"><svg class="ico"><use href="#i-lock"/></svg></span>
+            <input class="input" id="loginPw" type="password" maxlength="128" autocomplete="current-password" placeholder="Password">
+            <button class="ibtn" type="button" id="pwToggle" aria-label="Show password" aria-pressed="false"><svg class="ico"><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+
+        <div class="err" id="loginErr" role="alert"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="loginBtn"><svg class="ico"><use href="#i-login"/></svg><span>Sign In to Portal</span></button>
+      </form>
+
+      <p class="login-help">Having trouble signing in? Contact your Department Counsellor or System Administrator.</p>
+    </section>
+  </div>
+</main>
+
+<!-- ============================================================
+     APP SHELL (Staff dashboard Figma 1:426 / Student dashboard Figma 1:172)
+     ============================================================ -->
+<div class="app" id="viewApp" hidden>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo"><img src="<?= logoUrl ?>" alt="CAHCET logo"><span hidden>CA</span></div>
+      <div>
+        <div class="brand-name">CAHCET</div>
+        <div class="brand-sub">Gate Pass Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <!-- Staff menu -->
+      <div id="navStaff" hidden>
+        <div class="nav-label">Staff Operations</div>
+        <button class="nav-link" type="button" data-nav="s-dashboard"><svg class="ico"><use href="#i-gauge"/></svg><span>Staff Dashboard</span></button>
+        <button class="nav-link" type="button" data-nav="s-requests"><svg class="ico"><use href="#i-list"/></svg><span>Gate Pass Requests</span></button>
+        <button class="nav-link" type="button" data-nav="s-verify"><svg class="ico"><use href="#i-qr"/></svg><span>Verify Gate Pass</span></button>
+        <div class="nav-label spaced">Administration</div>
+        <button class="nav-link" type="button" data-nav="soon" data-soon="Admin Overview"><svg class="ico"><use href="#i-shield"/></svg><span>Admin Overview</span></button>
+        <button class="nav-link" type="button" data-nav="soon" data-soon="Manage Students"><svg class="ico"><use href="#i-cap"/></svg><span>Manage Students</span></button>
+        <button class="nav-link" type="button" data-nav="soon" data-soon="Manage Staff"><svg class="ico"><use href="#i-users"/></svg><span>Manage Staff</span></button>
+      </div>
+      <!-- Student menu -->
+      <div id="navStudent" hidden>
+        <div class="nav-label">Student Menu</div>
+        <button class="nav-link" type="button" data-nav="t-dashboard"><svg class="ico"><use href="#i-dash"/></svg><span>Dashboard</span></button>
+        <button class="nav-link" type="button" data-nav="t-apply"><svg class="ico"><use href="#i-plus-circle"/></svg><span>Apply Gate Pass</span></button>
+        <button class="nav-link" type="button" data-nav="t-requests"><svg class="ico"><use href="#i-clock"/></svg><span>My Requests</span></button>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="me">
+        <div class="avatar" id="meInitial">U</div>
+        <div class="me-text">
+          <div class="me-name" id="meName">User</div>
+          <div class="me-role" id="meRole"></div>
+        </div>
+      </div>
+      <button class="signout" type="button" id="signOutBtn"><svg class="ico"><use href="#i-logout"/></svg><span>Sign Out</span></button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" type="button" id="menuBtn" aria-label="Open menu" aria-controls="sidebar"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <div>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <p class="page-sub">C. Abdul Hakeem College of Engineering and Technology</p>
+        </div>
+      </div>
+      <div class="date-pill"><svg class="ico"><use href="#i-calendar"/></svg><span id="todayLabel"></span></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ STAFF DASHBOARD ============ -->
+      <div id="staffView" class="view" hidden>
+        <section class="stats" aria-label="Summary">
+          <div class="stat"><div><div class="stat-label">Total Requests</div><div class="stat-value" data-stat="total">–</div></div><div class="stat-icon blue"><svg class="ico"><use href="#i-folder"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Pending Review</div><div class="stat-value amber" data-stat="pending">–</div></div><div class="stat-icon amber"><svg class="ico"><use href="#i-hourglass"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Approved</div><div class="stat-value green" data-stat="approved">–</div></div><div class="stat-icon green"><svg class="ico"><use href="#i-circle-check"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Rejected</div><div class="stat-value red" data-stat="rejected">–</div></div><div class="stat-icon red"><svg class="ico"><use href="#i-circle-x"/></svg></div></div>
+        </section>
+
+        <form class="card filters" id="filterForm" autocomplete="off" novalidate>
+          <div class="field grow"><label for="fQ">Search Student / Pass No</label><input class="input" id="fQ" type="search" maxlength="80" placeholder="Register No, Name, or Pass No..."></div>
+          <div class="field date"><label for="fDate">Pass Date</label><input class="input" id="fDate" type="date"></div>
+          <div class="field status"><label for="fStatus">Status</label>
+            <select class="select" id="fStatus"><option value="Pending" selected>Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option><option value="All">All</option></select>
+          </div>
+          <div class="field go"><button class="btn btn-primary" type="submit" id="filterBtn"><svg class="ico"><use href="#i-search"/></svg><span>Filter</span></button></div>
+        </form>
+
+        <section class="card" aria-live="polite">
+          <div class="table-head">
+            <h2 class="table-title"><svg class="ico"><use href="#i-inbox"/></svg><span id="staffTableTitle">Pending Gate Pass Requests</span></h2>
+            <div class="table-actions"><button class="btn btn-sm btn-outline-blue" type="button" id="verifyBtn"><svg class="ico"><use href="#i-qr"/></svg><span>Verify Pass</span></button></div>
+          </div>
+          <div class="table-wrap">
+            <table class="grid">
+              <thead><tr>
+                <th class="c-student" scope="col">Student</th><th class="c-dept" scope="col">Dept / Sec</th><th class="c-when" scope="col">Date &amp; Timings</th>
+                <th class="c-dest" scope="col">Destination &amp; Reason</th><th class="c-act" scope="col">Decision</th>
+              </tr></thead>
+              <tbody id="staffRows"></tbody>
+            </table>
+          </div>
+          <div id="staffState"></div>
+        </section>
+      </div>
+
+      <!-- ============ STUDENT DASHBOARD ============ -->
+      <div id="studentView" class="view" hidden>
+        <section class="card profile">
+          <div class="profile-main">
+            <span class="badge-blue">Student Profile</span>
+            <h2 class="profile-name" id="pName">–</h2>
+            <div class="profile-meta">
+              <span><svg class="ico blue"><use href="#i-hash"/></svg>Reg No: <b id="pReg">–</b></span>
+              <span><svg class="ico blue"><use href="#i-id"/></svg>Roll No: <b id="pRoll">–</b></span>
+              <span><svg class="ico blue"><use href="#i-building"/></svg><span id="pDept">–</span></span>
+              <span><svg class="ico blue"><use href="#i-user-check"/></svg>Counsellor: <b id="pCouns">–</b></span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg" type="button" id="applyTopBtn"><svg class="ico"><use href="#i-plus-circle"/></svg><span>Apply for Gate Pass</span></button>
+        </section>
+
+        <section class="stats" aria-label="My summary">
+          <div class="stat"><div><div class="stat-label">Total Requests</div><div class="stat-value" data-stat="total">–</div></div><div class="stat-icon blue"><svg class="ico"><use href="#i-copy"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Pending</div><div class="stat-value amber" data-stat="pending">–</div></div><div class="stat-icon amber"><svg class="ico"><use href="#i-hourglass"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Approved</div><div class="stat-value green" data-stat="approved">–</div></div><div class="stat-icon green"><svg class="ico"><use href="#i-circle-check"/></svg></div></div>
+          <div class="stat"><div><div class="stat-label">Rejected</div><div class="stat-value red" data-stat="rejected">–</div></div><div class="stat-icon red"><svg class="ico"><use href="#i-circle-x"/></svg></div></div>
+        </section>
+
+        <div class="two-col">
+          <section class="card" id="applyCard">
+            <div class="table-head"><h3 class="table-title"><svg class="ico blue"><use href="#i-send"/></svg><span>Quick Gate Pass Request</span></h3></div>
+            <form class="qform" id="requestForm" novalidate autocomplete="off">
+              <div class="field"><label for="qReason">Reason for Leaving Campus</label><textarea class="textarea" id="qReason" maxlength="200" required placeholder="State your reason clearly..."></textarea></div>
+              <div class="row2">
+                <div class="field"><label for="qDest">Destination</label><input class="input" id="qDest" maxlength="100" required placeholder="e.g. Vellore / Home"></div>
+                <div class="field"><label for="qContact">Contact Number</label><input class="input" id="qContact" inputmode="numeric" maxlength="10" pattern="\d{10}" required placeholder="10-digit mobile"></div>
+              </div>
+              <div class="row3">
+                <div class="field"><label for="qDate">Date</label><input class="input" id="qDate" type="date" required></div>
+                <div class="field"><label for="qOut">Departure</label><input class="input" id="qOut" type="time" required></div>
+                <div class="field"><label for="qIn">Return</label><input class="input" id="qIn" type="time" required></div>
+              </div>
+              <div class="err" id="requestErr" role="alert"></div>
+              <button class="btn btn-primary btn-block" type="submit" id="requestBtn"><svg class="ico"><use href="#i-circle-check-o"/></svg><span>Submit Gate Pass Request</span></button>
+            </form>
+          </section>
+
+          <section class="card" aria-live="polite">
+            <div class="table-head">
+              <h3 class="table-title"><svg class="ico blue"><use href="#i-clock"/></svg><span id="recentTitle">Recent Requests</span></h3>
+              <button class="btn btn-sm btn-outline-blue" type="button" id="viewAllBtn">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="grid grid-student">
+                <thead><tr>
+                  <th class="t-when" scope="col">Date &amp; Time</th><th class="t-dest" scope="col">Destination &amp; Reason</th><th class="t-status" scope="col">Status</th><th class="t-act" scope="col">Action</th>
+                </tr></thead>
+                <tbody id="studentRows"></tbody>
+              </table>
+            </div>
+            <div id="studentState"></div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: PRINTABLE GATE PASS (Figma 1:2)
+     ============================================================ -->
+<main class="pass-page" id="viewPass" hidden>
+  <div class="pass-wrap">
+    <div class="pass-bar">
+      <button class="btn btn-sm btn-outline-grey" type="button" id="passBack"><svg class="ico"><use href="#i-arrow-left"/></svg><span>Back to Requests</span></button>
+      <button class="btn btn-sm btn-navy" type="button" id="passPrint"><svg class="ico"><use href="#i-printer"/></svg><span>Print Gate Pass</span></button>
+    </div>
+
+    <article class="pass-card" id="passCard" aria-label="Gate pass">
+      <header class="pass-head">
+        <div class="pass-head-top">
+          <div class="logo logo-58"><img src="<?= logoUrl ?>" alt="CAHCET logo"><span hidden>CA</span></div>
+          <div>
+            <div class="pass-college">C. Abdul Hakeem College of Engineering and Technology</div>
+            <div class="pass-addr">Melvisharam, Ranipet District, Tamil Nadu - 632509</div>
+          </div>
+        </div>
+        <div class="pass-head-right">
+          <span class="tag-gold tag-lg">OFFICIAL STUDENT GATE PASS</span>
+          <div class="pass-no-line">Pass No: <b id="gpNoTop">–</b></div>
+        </div>
+      </header>
+
+      <div class="pass-body">
+        <div class="pass-grid">
+          <dl class="pass-dl">
+            <dt>Student Name</dt><dd class="b" id="gpName">–</dd>
+            <dt>Register / Roll No</dt><dd class="sb" id="gpReg">–</dd>
+            <dt>Department &amp; Sec</dt><dd id="gpDept">–</dd>
+            <dt>Pass Date</dt><dd class="sb" id="gpDate">–</dd>
+            <dt>Departure / Return</dt><dd id="gpTimes">–</dd>
+            <dt>Destination</dt><dd id="gpDest">–</dd>
+            <dt>Contact Number</dt><dd id="gpContact">–</dd>
+            <dt>Reason</dt><dd id="gpReason">–</dd>
+          </dl>
+          <div class="qr-box">
+            <div class="qr" id="gpQr" role="img" aria-label="QR code of the gate pass number"></div>
+            <div class="qr-no" id="gpNoQr">–</div>
+            <div class="qr-note">Scan or enter Pass No at Main Gate</div>
+          </div>
+        </div>
+        <hr class="pass-sep">
+        <div class="pass-sign">
+          <div><div class="sg-name" id="gpCouns">–</div><div class="sg-role">Class Counsellor</div></div>
+          <div><div class="sg-name green" id="gpApprover">–</div><div class="sg-role">Approved By</div></div>
+          <div><div class="sg-name">Main Gate Security</div><div class="sg-role">Exit Verification Stamp</div></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ===================== Dialogs ===================== -->
+<dialog id="decisionDlg" aria-labelledby="decisionTitle">
+  <form method="dialog" id="decisionForm" novalidate>
+    <div class="dlg-head"><h3 id="decisionTitle">Approve request</h3><button class="dlg-x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dlg-body">
+      <div class="summary" id="decisionSummary"></div>
+      <div class="field">
+        <label for="decisionRemarks" id="decisionRemarksLabel">Remarks (optional)</label>
+        <textarea class="textarea" id="decisionRemarks" maxlength="200" placeholder="Add a remark for the record"></textarea>
+        <div class="err" id="decisionErr" role="alert"></div>
+      </div>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-green" type="submit" id="decisionConfirm">Confirm</button></div>
+  </form>
+</dialog>
+
+<dialog id="verifyDlg" aria-labelledby="verifyTitle">
+  <form method="dialog" id="verifyForm" novalidate>
+    <div class="dlg-head"><h3 id="verifyTitle">Verify Gate Pass</h3><button class="dlg-x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="vPass">Gate Pass No</label>
+        <input class="input" id="vPass" maxlength="30" placeholder="CAHCET-GP-2026-0001" autocapitalize="characters">
+        <div class="hint">Enter the pass number printed under the QR code.</div>
+      </div>
+      <div id="verifyResult"></div>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Close</button><button class="btn btn-primary" type="submit" id="verifySubmit" style="width:auto">Verify</button></div>
+  </form>
+</dialog>
+
+<dialog id="remarksDlg" aria-labelledby="remarksTitle">
+  <form method="dialog">
+    <div class="dlg-head"><h3 id="remarksTitle">Remarks</h3><button class="dlg-x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dlg-body"><div class="summary" id="remarksSummary"></div><p id="remarksText" style="margin:0"></p></div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="signoutDlg" aria-labelledby="signoutTitle">
+  <form method="dialog">
+    <div class="dlg-head"><h3 id="signoutTitle">Sign out?</h3><button class="dlg-x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dlg-body"><p style="margin:0">You will need to sign in again to continue.</p></div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="button" id="signoutConfirm" style="width:auto">Sign Out</button></div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<?!= include('QR'); ?>
+<?!= include('Script'); ?>
+</body>
+</html>
